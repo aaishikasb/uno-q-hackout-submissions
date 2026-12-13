@@ -72,3 +72,16 @@ Check that the final ZIP imports and runs on your UNO Q. Remove credentials, tok
 **Your submission is the pull request containing your `<github-username>.zip` in the correct track, with the submission information in its bundled `app.yaml`.** A PR description, issue, external download link, or loose `app.yaml` does not replace the ZIP.
 
 Use one submission per GitHub username per track, and one submitter per team. For corrections while your PR is open, replace the ZIP at the same path and push to the same branch; the PR updates automatically. If it has already merged, open a new PR that replaces only your existing ZIP.
+
+## Licensing and Intellectual Property
+
+Participants retain ownership of their original submissions.
+
+By submitting a project, participants grant the challenge
+organizers a non-exclusive, royalty-free license to host,
+run, evaluate, demonstrate, and showcase their submissions
+for challenge-related purposes, with appropriate attribution.
+
+Unless explicitly licensed by the respective authors, submissions
+are not made available for unrestricted reuse, modification,
+or redistribution.
