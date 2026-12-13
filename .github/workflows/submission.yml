@@ -1,0 +1,33 @@
+name: Submission
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - '.github/**'
+      - '*/*/.open'
+
+# The repository is public. No token, secrets or working tree are needed.
+permissions: {}
+
+jobs:
+  check:
+    name: Submission format
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the submitted ZIP
+        shell: bash
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          # Fetch the merge and both parents. Load blobs only as needed.
+          git init --quiet
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --no-tags --depth=2 --filter=blob:none origin "$GITHUB_SHA"
+
+          # Run the validator from the base branch, never from the submission.
+          git show "$GITHUB_SHA^1:.github/check_submission.py" > "$RUNNER_TEMP/check_submission.py"
+          ulimit -v 1048576
+          python3 -I "$RUNNER_TEMP/check_submission.py"
